@@ -1,6 +1,6 @@
 
 const prefix="floor-one-"+self.registration.scope+"-"
-const key=prefix+"8b56572531790c6e"
+const key=prefix+"87ff720c9f248f31"
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(key).then(c=>c.addAll(["./Play.html","./game.webmanifest","./keep.svg"])))})
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener("fetch",e=>{
